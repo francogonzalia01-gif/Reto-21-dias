@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Quiz — Reto 21 días · 10 minutos sin pantallas</title>
+<style>
+  :root{
+    --arena:#F5F0E8; --taupe:#8A7D6B; --taupe-oscuro:#6F6355;
+    --carbon:#33302B; --salvia:#9AA88F; --salvia-oscuro:#71806A;
+    --blanco:#FFFCF7; --borde:#E3DACA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--arena); color:var(--carbon);
+    min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+    padding:20px 16px 40px;
+  }
+  .wrap{width:100%; max-width:520px;}
+  header{text-align:center; margin:12px 0 20px;}
+  .sello{
+    display:inline-block; background:var(--salvia); color:var(--carbon);
+    font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:14px;
+  }
+  h1{font-size:30px; line-height:1.15; font-weight:800; letter-spacing:-.01em;}
+  h1 .suave{color:var(--taupe-oscuro);}
+  .sub{margin-top:10px; font-size:16px; line-height:1.5; color:var(--taupe-oscuro);}
+  .card{
+    background:var(--blanco); border:1px solid var(--borde); border-radius:20px;
+    padding:24px 20px; box-shadow:0 2px 14px rgba(51,48,43,.06);
+  }
+  .progreso-fondo{height:8px; background:var(--borde); border-radius:999px; overflow:hidden; margin-bottom:8px;}
+  .progreso{height:100%; width:0%; background:var(--salvia-oscuro); border-radius:999px; transition:width .35s ease;}
+  .paso{font-size:13px; color:var(--taupe-oscuro); font-weight:600; margin-bottom:16px;}
+  .pregunta{font-size:21px; font-weight:750; line-height:1.3; margin-bottom:18px;}
+  .opciones{display:flex; flex-direction:column; gap:10px;}
+  .opcion{
+    text-align:left; font:inherit; font-size:16px; line-height:1.35;
+    background:var(--arena); color:var(--carbon);
+    border:1.5px solid var(--borde); border-radius:14px; padding:15px 16px;
+    cursor:pointer; transition:border-color .15s, background .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opcion:hover,.opcion:focus-visible{border-color:var(--taupe); outline:none;}
+  .opcion.elegida{border-color:var(--salvia-oscuro); background:#EEF1E9; font-weight:650;}
+  .nav{display:flex; justify-content:space-between; align-items:center; margin-top:20px; min-height:44px;}
+  .volver{
+    font:inherit; font-size:15px; font-weight:600; color:var(--taupe-oscuro);
+    background:none; border:none; cursor:pointer; padding:10px 4px;
+  }
+  .volver:disabled{opacity:0; pointer-events:none;}
+  .btn{
+    display:block; width:100%; text-align:center; text-decoration:none;
+    font-size:17px; font-weight:750; padding:16px 20px; border-radius:14px;
+    border:none; cursor:pointer; font-family:inherit;
+  }
+  .btn-principal{background:var(--salvia); color:var(--carbon);}
+  .btn-principal:active{background:var(--salvia-oscuro); color:#fff;}
+  .btn-secundario{background:var(--carbon); color:var(--blanco); margin-top:10px;}
+  .btn-texto{background:none; color:var(--taupe-oscuro); font-weight:600; font-size:15px; margin-top:14px; padding:8px;}
+  .datos{display:flex; gap:8px; margin:18px 0 4px;}
+  .dato{flex:1; background:var(--arena); border:1px solid var(--borde); border-radius:14px; padding:12px 6px; text-align:center;}
+  .dato b{display:block; font-size:19px;}
+  .dato span{font-size:12px; color:var(--taupe-oscuro); line-height:1.25; display:block; margin-top:2px;}
+  .perfil-nombre{font-size:24px; font-weight:800; line-height:1.2; margin-bottom:10px;}
+  .perfil-texto{font-size:16px; line-height:1.55; color:#4A463F;}
+  .mision{
+    background:var(--arena); border:1px solid var(--borde); border-left:4px solid var(--salvia-oscuro);
+    border-radius:12px; padding:16px; margin:18px 0;
+  }
+  .mision small{display:block; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--taupe-oscuro); margin-bottom:6px;}
+  .mision b{font-size:17px; display:block; margin-bottom:6px;}
+  .mision p{font-size:15px; line-height:1.5; color:#4A463F;}
+  .precio{font-size:14px; color:var(--taupe-oscuro); text-align:center; margin-top:12px; line-height:1.5;}
+  footer{margin-top:24px; text-align:center; font-size:12.5px; color:var(--taupe); line-height:1.5; max-width:520px;}
+  .oculto{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Pantalla inicial -->
+  <section id="pantalla-inicio">
+    <header>
+      <span class="sello">Reto 21 días · En familia</span>
+      <h1>¿Por dónde empezamos <span class="suave">en tu casa?</span></h1>
+      <p class="sub">Responde 6 preguntas rápidas y te recomendamos la primera misión para tu hijo o hija. Sin registros y en menos de un minuto.</p>
+    </header>
+    <div class="card">
+      <div class="datos">
+        <div class="dato"><b>21</b><span>misiones en familia</span></div>
+        <div class="dato"><b>10 min</b><span>al día, en casa</span></div>
+        <div class="dato"><b>4–12</b><span>años</span></div>
+      </div>
+      <p class="sub" style="margin:14px 0 18px;">Actividades interactivas para hacer juntos, sin pantallas y con materiales que ya tienes en casa.</p>
+      <button class="btn btn-principal" id="btn-empezar" type="button">Empezar el quiz</button>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section id="pantalla-quiz" class="oculto">
+    <header>
+      <span class="sello">Reto 21 días</span>
+    </header>
+    <div class="card">
+      <div class="progreso-fondo" role="progressbar" aria-label="Progreso del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra">
+        <div class="progreso" id="progreso"></div>
+      </div>
+      <p class="paso" id="paso"></p>
+      <h2 class="pregunta" id="pregunta"></h2>
+      <div class="opciones" id="opciones"></div>
+      <div class="nav">
+        <button class="volver" id="btn-volver" type="button">← Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section id="pantalla-resultado" class="oculto">
+    <header>
+      <span class="sello">Tu recomendación</span>
+    </header>
+    <div class="card">
+      <h2 class="perfil-nombre" id="perfil-nombre"></h2>
+      <p class="perfil-texto" id="perfil-texto"></p>
+      <div class="mision">
+        <small>Primera misión recomendada</small>
+        <b id="mision-nombre"></b>
+        <p id="mision-texto"></p>
+      </div>
+      <a class="btn btn-principal" id="cta-whatsapp" href="#" target="_blank" rel="noopener">Recibir la muestra gratis por WhatsApp</a>
+      <a class="btn btn-secundario" id="cta-hotmart" href="#" target="_blank" rel="noopener">Quiero el pack completo · 9,90 €</a>
+      <p class="precio">Pack completo: 21 misiones interactivas + 100 actividades + 2 bonos (200+ ideas), acceso inmediato tras la compra.</p>
+      <button class="btn btn-texto" id="btn-reiniciar" type="button">Repetir el quiz</button>
+      <a class="btn btn-texto" href="index.html" style="display:block">Ver todo lo que incluye el pack</a>
+    </div>
+  </section>
+
+</div>
+<footer>Quiz orientativo para elegir una primera actividad en familia. No es una evaluación médica ni psicológica.</footer>
+
+<script>
+  /* ============================================================
+     META PIXEL — colar o ID real (só números) para ativar.
+     Enquanto for placeholder, nada é carregado nem enviado.
+     ============================================================ */
+  const META_PIXEL_ID = "2415258882589119";
+  const pixelAtivo = /^\d{10,}$/.test(META_PIXEL_ID);
+  if (pixelAtivo) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function trackMeta(evento, params, custom) {
+    if (!pixelAtivo || typeof fbq !== 'function') return;
+    fbq(custom ? 'trackCustom' : 'track', evento, params || {});
+  }
+  const eventosEnviados = {};
+  function trackMetaUmaVez(chave, evento, params, custom) {
+    if (eventosEnviados[chave]) return;
+    eventosEnviados[chave] = true;
+    trackMeta(evento, params, custom);
+  }
+
+  /* ============================================================
+     ENLACES — pegar aquí cuando existan (dejar "#" hasta entonces)
+     ============================================================ */
+  const ENLACE_WHATSAPP = "#";   // ej.: https://wa.me/34XXXXXXXXX?text=Quiero%20la%20muestra%20gratis
+  const ENLACE_HOTMART  = "#";   // ej.: https://pay.hotmart.com/XXXXXXXX
+
+  /* Cada opción suma puntos a un perfil: energia, calma, creativo, equipo */
+  const PREGUNTAS = [
+    {
+      texto: "¿Qué edad tiene tu hijo o hija?",
+      opciones: [
+        { texto: "4 a 6 años",  perfil: "calma",    edad: "4–6" },
+        { texto: "7 a 9 años",  perfil: "creativo", edad: "7–9" },
+        { texto: "10 a 12 años", perfil: "equipo",  edad: "10–12" }
+      ]
+    },
+    {
+      texto: "En un día normal, ¿cuánto tiempo pasa frente a pantallas fuera del colegio?",
+      opciones: [
+        { texto: "Menos de 1 hora",        perfil: "calma" },
+        { texto: "Entre 1 y 2 horas",      perfil: "creativo" },
+        { texto: "Entre 2 y 4 horas",      perfil: "energia" },
+        { texto: "Más de 4 horas",         perfil: "energia" }
+      ]
+    },
+    {
+      texto: "¿Cuál es el momento más difícil del día en casa?",
+      opciones: [
+        { texto: "Al llegar del colegio: solo quiere tablet o móvil", perfil: "energia" },
+        { texto: "La hora de los deberes",                            perfil: "calma" },
+        { texto: "La tarde entera: «no sé qué hacer»",                perfil: "creativo" },
+        { texto: "La noche: cuesta apagar y dormir",                  perfil: "calma" }
+      ]
+    },
+    {
+      texto: "¿Qué frase escuchas más en casa?",
+      opciones: [
+        { texto: "«¡Me aburro!»",                    perfil: "creativo" },
+        { texto: "«Cinco minutos más…»",             perfil: "energia" },
+        { texto: "«No quiero hacer los deberes»",    perfil: "calma" },
+        { texto: "«Juega conmigo»",                  perfil: "equipo" }
+      ]
+    },
+    {
+      texto: "Siendo honestos: ¿cuánto tiempo real tenéis al día para hacer algo juntos?",
+      opciones: [
+        { texto: "10 minutos, y gracias",   perfil: "calma" },
+        { texto: "Unos 20–30 minutos",      perfil: "equipo" },
+        { texto: "Los fines de semana, más", perfil: "creativo" }
+      ]
+    },
+    {
+      texto: "¿Qué tipo de actividad le engancha más?",
+      opciones: [
+        { texto: "Moverse, correr, competir",        perfil: "energia" },
+        { texto: "Dibujar, construir, inventar",     perfil: "creativo" },
+        { texto: "Misterios, pistas y retos",        perfil: "equipo" },
+        { texto: "Cuentos y momentos tranquilos",    perfil: "calma" }
+      ]
+    }
+  ];
+
+  const PERFILES = {
+    energia: {
+      nombre: "Perfil Explorador en Movimiento",
+      texto: "En tu casa sobra energía y la pantalla es el freno más fácil. Lo que mejor funciona aquí no es prohibir: es dar esa energía un destino mejor durante 10 minutos, con misiones de movimiento y retos con principio y fin claros.",
+      mision: "Misión 1 · La búsqueda del tesoro en el pasillo",
+      misionTexto: "Esconde 5 pistas por casa y deja que las siga hasta el tesoro final. Diez minutos de movimiento con una meta clara: así empieza el reto para perfiles como el vuestro."
+    },
+    calma: {
+      nombre: "Perfil Ritmo Tranquilo",
+      texto: "Vuestro momento clave es bajar revoluciones: deberes, noche o simplemente poco tiempo. El reto está pensado justo para eso: una misión corta al día, sin preparar materiales complicados y con un cierre que marca el final.",
+      mision: "Misión 1 · Una linterna, un cuento",
+      misionTexto: "Luces bajas, una linterna y un cuento inventado entre los dos, una frase cada uno. Diez minutos tranquilos que cierran el día sin pantalla de por medio."
+    },
+    creativo: {
+      nombre: "Perfil Mente Creativa",
+      texto: "El «me aburro» aparece porque la imaginación pide material, no más vídeos. Con misiones de construir, dibujar e inventar, la casa se convierte en el taller y tú en su primer público.",
+      mision: "Misión 1 · El puente imposible",
+      misionTexto: "Con papel, libros y lo que haya en la mesa: construir un puente que aguante un muñeco cruzando. Camino A o camino B, vosotros elegís cómo resolverlo."
+    },
+    equipo: {
+      nombre: "Perfil Equipo en Familia",
+      texto: "Lo que más pide es jugar contigo. El reto convierte eso en un ritual de 21 días: misiones en equipo, mapa de racha para marcar cada día y un certificado final que se gana juntos.",
+      mision: "Misión 1 · El código de la nevera",
+      misionTexto: "Un mensaje secreto con imanes o notas en la nevera que solo se descifra en equipo. La primera pista de las 21 misiones que haréis juntos."
+    }
+  };
+
+  let pasoActual = 0;
+  let respuestas = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  function mostrar(id) {
+    ["pantalla-inicio", "pantalla-quiz", "pantalla-resultado"].forEach((p) => {
+      $(p).classList.toggle("oculto", p !== id);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function pintarPregunta() {
+    const q = PREGUNTAS[pasoActual];
+    const pct = Math.round((pasoActual / PREGUNTAS.length) * 100);
+    $("progreso").style.width = pct + "%";
+    $("barra").setAttribute("aria-valuenow", pct);
+    $("paso").textContent = "Pregunta " + (pasoActual + 1) + " de " + PREGUNTAS.length;
+    $("pregunta").textContent = q.texto;
+    $("btn-volver").disabled = pasoActual === 0;
+
+    const cont = $("opciones");
+    cont.innerHTML = "";
+    q.opciones.forEach((op, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcion" + (respuestas[pasoActual] === i ? " elegida" : "");
+      b.textContent = op.texto;
+      b.addEventListener("click", () => responder(i));
+      cont.appendChild(b);
+    });
+  }
+
+  function responder(i) {
+    respuestas[pasoActual] = i;
+    if (pasoActual < PREGUNTAS.length - 1) {
+      pasoActual++;
+      pintarPregunta();
+    } else {
+      mostrarResultado();
+    }
+  }
+
+  function calcularPerfil() {
+    const puntos = { energia: 0, calma: 0, creativo: 0, equipo: 0 };
+    respuestas.forEach((idx, p) => {
+      const op = PREGUNTAS[p].opciones[idx];
+      if (op) puntos[op.perfil]++;
+    });
+    /* Desempate: gana el perfil de la última respuesta entre los empatados */
+    let mejor = null, max = -1;
+    Object.keys(puntos).forEach((k) => {
+      if (puntos[k] > max) { max = puntos[k]; mejor = k; }
+    });
+    const empatados = Object.keys(puntos).filter((k) => puntos[k] === max);
+    if (empatados.length > 1) {
+      for (let p = respuestas.length - 1; p >= 0; p--) {
+        const perfil = PREGUNTAS[p].opciones[respuestas[p]].perfil;
+        if (empatados.includes(perfil)) { mejor = perfil; break; }
+      }
+    }
+    return mejor;
+  }
+
+  function mostrarResultado() {
+    $("progreso").style.width = "100%";
+    $("barra").setAttribute("aria-valuenow", 100);
+    const perfilKey = calcularPerfil();
+    const perfil = PERFILES[perfilKey];
+    $("perfil-nombre").textContent = perfil.nombre;
+    $("perfil-texto").textContent = perfil.texto;
+    $("mision-nombre").textContent = perfil.mision;
+    $("mision-texto").textContent = perfil.misionTexto;
+    if (ENLACE_WHATSAPP.startsWith("https://wa.me/")) {
+      const sep = ENLACE_WHATSAPP.includes("?") ? "&" : "?";
+      const msg = encodeURIComponent("Hola, hice el quiz del Reto 21 días. Mi resultado: " + perfil.nombre + ". Quiero la muestra gratis para empezar con: " + perfil.mision);
+      $("cta-whatsapp").href = ENLACE_WHATSAPP + sep + "text=" + msg;
+    } else {
+      $("cta-whatsapp").href = ENLACE_WHATSAPP;
+    }
+    $("cta-hotmart").href = ENLACE_HOTMART;
+    trackMetaUmaVez("quiz-complete", "QuizComplete", { perfil: perfilKey, content_name: perfil.nombre }, true);
+    trackMetaUmaVez("lead", "Lead", { content_name: perfil.nombre, perfil: perfilKey });
+    mostrar("pantalla-resultado");
+  }
+
+  $("btn-empezar").addEventListener("click", () => {
+    trackMetaUmaVez("quiz-start", "QuizStart", { content_name: "Reto 21 días" }, true);
+    pasoActual = 0;
+    respuestas = [];
+    mostrar("pantalla-quiz");
+    pintarPregunta();
+  });
+
+  $("btn-volver").addEventListener("click", () => {
+    if (pasoActual > 0) {
+      pasoActual--;
+      pintarPregunta();
+    }
+  });
+
+  $("btn-reiniciar").addEventListener("click", () => {
+    pasoActual = 0;
+    respuestas = [];
+    mostrar("pantalla-inicio");
+  });
+  $("cta-whatsapp").addEventListener("click", () => {
+    trackMetaUmaVez("contact", "Contact", { content_name: "Muestra gratis WhatsApp" });
+  });
+  $("cta-hotmart").addEventListener("click", () => {
+    trackMetaUmaVez("initiate-checkout", "InitiateCheckout", {
+      value: 9.90, currency: "EUR", content_ids: ["reto-21-dias"],
+      content_type: "product", content_name: "Reto 21 días", num_items: 1
+    });
+  });
+</script>
+</body>
+</html>
