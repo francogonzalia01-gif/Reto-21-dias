@@ -132,4 +132,34 @@ document.addEventListener("DOMContentLoaded",()=>{
 <a class="btn green" data-wa href="#">QUIERO LA MUESTRA GRATIS</a>
 <p class="small">Reto 21 días — Misiones en familia. Producto digital de actividades en familia; no es un tratamiento ni promete resultados médicos.</p>
 </div></section>
+<script>
+/* Reto 21 — repassar UTM do anúncio até Hotmart / quiz / landing */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var content = params.get('utm_content') || '';
+  var sck = content.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+  if (!sck && params.get('utm_source')) sck = 'meta-quiz';
+  if (!sck) return;
+  function tag(href) {
+    var url = new URL(href, window.location.href);
+    if (url.hostname === 'pay.hotmart.com') {
+      url.searchParams.set('sck', sck);
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
+        if (params.get(k)) url.searchParams.set(k, params.get(k));
+      });
+    } else if (/(^|\/)(index|quiz)\.html$/.test(url.pathname)) {
+      params.forEach(function (v, k) { url.searchParams.set(k, v); });
+    } else if (url.hostname === 'wa.me') {
+      var text = url.searchParams.get('text') || '';
+      if (text.indexOf('Ref: ' + sck) === -1) url.searchParams.set('text', text + '\nRef: ' + sck);
+    } else return href;
+    return url.toString();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a) a.href = tag(a.href);
+  }, true);
+})();
+</script>
 </body></html>
